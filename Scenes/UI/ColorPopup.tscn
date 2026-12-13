@@ -1,16 +1,26 @@
 [gd_scene format=3 uid="uid://b84helaw7ial0"]
 
-[ext_resource type="PackedScene" uid="uid://dke6r2335reau" path="res://Scenes/internals/SnailyText.tscn" id="1_6xv1x"]
 [ext_resource type="Script" uid="uid://dp0ua0hvyrl7n" path="res://Scripts/UI/ColorPopup.gd" id="1_heu8w"]
+[ext_resource type="Script" uid="uid://dqt4uo3ejug3v" path="res://Scripts/Classes/SnailyText.gd" id="2_heu8w"]
 
-[node name="ColorPopup" type="Node2D" unique_id=854245983]
+[node name="ColorPopup" type="Node2D" unique_id=854245983 node_paths=PackedStringArray("text")]
 script = ExtResource("1_heu8w")
+text = NodePath("SnailyText")
 
-[node name="SnailyText" parent="." unique_id=5090357 instance=ExtResource("1_6xv1x")]
+[node name="SnailyText" type="RichTextLabel" parent="." unique_id=550908993]
+clip_contents = false
 offset_left = -200.0
 offset_top = -8.0
 offset_right = 200.0
 offset_bottom = 8.0
+mouse_filter = 2
+theme_override_constants/line_separation = 0
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
 text = "Text!!"
+fit_content = true
+scroll_active = false
 horizontal_alignment = 1
+script = ExtResource("2_heu8w")
 border_scale = 1
+metadata/_custom_type_script = "uid://dqt4uo3ejug3v"

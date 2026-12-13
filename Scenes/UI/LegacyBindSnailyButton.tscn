@@ -1,0 +1,178 @@
+[gd_scene format=3 uid="uid://cwomkinbg2ruf"]
+
+[ext_resource type="Script" uid="uid://bsnq3k242sgb8" path="res://Scripts/Classes/MenuButtons/LegacyBindSnailyButton.gd" id="1_w0ucu"]
+[ext_resource type="StyleBox" uid="uid://xmi4tpii3cdq" path="res://Resources/ButtonStylebox.tres" id="2_bywah"]
+[ext_resource type="PackedScene" uid="uid://dke6r2335reau" path="res://Scenes/internals/SnailyText.tscn" id="3_tfced"]
+[ext_resource type="AudioStream" uid="uid://d2mf2pko44ryn" path="res://Assets/Sounds/Sfx/MenuBeep1.ogg" id="4_bt826"]
+[ext_resource type="AudioStream" uid="uid://p3bp61rmw7rh" path="res://Assets/Sounds/Sfx/MenuBeep2.ogg" id="5_3sxup"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3lbwi"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_atxd7"]
+
+[node name="BindSnailyButton" type="PanelContainer" unique_id=248408379]
+offset_right = 96.0
+offset_bottom = 22.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_3lbwi")
+script = ExtResource("1_w0ucu")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=116928099]
+custom_minimum_size = Vector2(310, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_atxd7")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer" unique_id=1818572818]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Label" type="PanelContainer" parent="PanelContainer/HBoxContainer" unique_id=1687014473]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 1
+theme_override_styles/panel = ExtResource("2_bywah")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/HBoxContainer/Label" unique_id=2024483972]
+layout_mode = 2
+theme_override_constants/margin_top = -8
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = -2
+
+[node name="SnailyText" parent="PanelContainer/HBoxContainer/Label/MarginContainer" unique_id=650392695 instance=ExtResource("3_tfced")]
+custom_minimum_size = Vector2(46, 0)
+layout_mode = 2
+text = "left"
+autowrap_mode = 0
+shadow_scale = 1
+
+[node name="VSeparator" type="VSeparator" parent="PanelContainer/HBoxContainer" unique_id=1446189164]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+
+[node name="PriKey" type="PanelContainer" parent="PanelContainer/HBoxContainer" unique_id=196501149]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 1
+theme_override_styles/panel = ExtResource("2_bywah")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/HBoxContainer/PriKey" unique_id=420266533]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_top = -8
+theme_override_constants/margin_bottom = -3
+
+[node name="SnailyText" parent="PanelContainer/HBoxContainer/PriKey/MarginContainer" unique_id=697217096 instance=ExtResource("3_tfced")]
+custom_minimum_size = Vector2(17, 18)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 1)
+text = "[img]res://Assets/Images/UI/ControlIcons/Z.png[/img]"
+autowrap_mode = 0
+horizontal_alignment = 1
+max_width = 17
+shadow_scale = 1
+
+[node name="SecKey" type="PanelContainer" parent="PanelContainer/HBoxContainer" unique_id=1827876995]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 1
+theme_override_styles/panel = ExtResource("2_bywah")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/HBoxContainer/SecKey" unique_id=1536471606]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_top = -8
+theme_override_constants/margin_bottom = -3
+
+[node name="SnailyText" parent="PanelContainer/HBoxContainer/SecKey/MarginContainer" unique_id=50223746 instance=ExtResource("3_tfced")]
+custom_minimum_size = Vector2(17, 18)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 1)
+text = "[img]res://Assets/Images/UI/ControlIcons/K.png[/img]"
+autowrap_mode = 0
+horizontal_alignment = 1
+max_width = 17
+shadow_scale = 1
+
+[node name="PriCon" type="PanelContainer" parent="PanelContainer/HBoxContainer" unique_id=988242342]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 1
+theme_override_styles/panel = ExtResource("2_bywah")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/HBoxContainer/PriCon" unique_id=2139272176]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_top = -8
+theme_override_constants/margin_bottom = -3
+
+[node name="SnailyText" parent="PanelContainer/HBoxContainer/PriCon/MarginContainer" unique_id=1367704339 instance=ExtResource("3_tfced")]
+custom_minimum_size = Vector2(17, 18)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 1)
+text = "[img]res://Assets/Images/UI/ControlIcons/FaceA.png[/img]"
+autowrap_mode = 0
+horizontal_alignment = 1
+max_width = 17
+shadow_scale = 1
+
+[node name="SecCon" type="PanelContainer" parent="PanelContainer/HBoxContainer" unique_id=671384923]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 1
+theme_override_styles/panel = ExtResource("2_bywah")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/HBoxContainer/SecCon" unique_id=702826301]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_top = -8
+theme_override_constants/margin_bottom = -3
+
+[node name="SnailyText" parent="PanelContainer/HBoxContainer/SecCon/MarginContainer" unique_id=1542517347 instance=ExtResource("3_tfced")]
+custom_minimum_size = Vector2(17, 18)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 1)
+text = "[img]res://Assets/Images/UI/ControlIcons/R1.png[/img]"
+autowrap_mode = 0
+horizontal_alignment = 1
+max_width = 17
+shadow_scale = 1
+
+[node name="AudioGroup" type="Node" parent="." unique_id=43394940]
+
+[node name="Focus" type="AudioStreamPlayer" parent="AudioGroup" unique_id=265048834]
+stream = ExtResource("4_bt826")
+bus = &"Sfx"
+
+[node name="Select" type="AudioStreamPlayer" parent="AudioGroup" unique_id=403534848]
+stream = ExtResource("5_3sxup")
+bus = &"Sfx"
+
+[connection signal="focus_entered" from="." to="." method="_on_focus"]
+[connection signal="focus_exited" from="." to="." method="_on_exit_focus"]
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_over"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exit"]
+[connection signal="mouse_entered" from="PanelContainer/HBoxContainer/PriKey" to="." method="_on_mouse_entered_0"]
+[connection signal="mouse_exited" from="PanelContainer/HBoxContainer/PriKey" to="." method="_on_mouse_exit_slot"]
+[connection signal="mouse_entered" from="PanelContainer/HBoxContainer/SecKey" to="." method="_on_mouse_entered_1"]
+[connection signal="mouse_exited" from="PanelContainer/HBoxContainer/SecKey" to="." method="_on_mouse_exit_slot"]
+[connection signal="mouse_entered" from="PanelContainer/HBoxContainer/PriCon" to="." method="_on_mouse_entered_2"]
+[connection signal="mouse_exited" from="PanelContainer/HBoxContainer/PriCon" to="." method="_on_mouse_exit_slot"]
+[connection signal="mouse_entered" from="PanelContainer/HBoxContainer/SecCon" to="." method="_on_mouse_entered_3"]
+[connection signal="mouse_exited" from="PanelContainer/HBoxContainer/SecCon" to="." method="_on_mouse_exit_slot"]

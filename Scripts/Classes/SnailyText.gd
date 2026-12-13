@@ -273,7 +273,7 @@ func format_extra_tags(_text:String) -> String:
 					reassembled_str.append(CONTROL_PATH % parts[1])
 					internal_reassembled_str.append("LL")
 				"bind":
-					var icon:String = SInput.get_icon_from_enum_str(parts[1])
+					var icon:String = SInput.get_icon_from_enum_str(parts[1], SInput.active_con_mode)
 					reassembled_str.append(CONTROL_PATH % icon)
 					internal_reassembled_str.append("LL")
 				_:

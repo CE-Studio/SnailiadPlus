@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ctjp7bvs7a7gg" path="res://Scripts/UI/MenuLayer.gd" id="1_cowbv"]
 [ext_resource type="Script" uid="uid://df8bix5jxs1sp" path="res://Scripts/UI/MenuLayers/ControlOptions.gd" id="2_mg6t5"]
 [ext_resource type="PackedScene" uid="uid://cethpj66nvp1o" path="res://Scenes/UI/ActionSnailyButton.tscn" id="2_mn8gm"]
+[ext_resource type="PackedScene" uid="uid://b2te0qs40rba4" path="res://Scenes/UI/ScrollingSnailyButton.tscn" id="3_mg6t5"]
 [ext_resource type="PackedScene" uid="uid://b3wkjy4ddoab4" path="res://Scenes/UI/ContextPanel.tscn" id="4_4b6qn"]
 [ext_resource type="AudioStream" uid="uid://bb4w3r2sh4uri" path="res://Assets/Sounds/Sfx/MenuControlsDefault.ogg" id="5_qhi02"]
 
@@ -18,18 +19,30 @@ offset_bottom = 220.0
 alignment = 1
 script = ExtResource("2_mg6t5")
 
-[node name="Remap" parent="MainVBox" unique_id=502255249 instance=ExtResource("2_mn8gm")]
-self_modulate = Color(1, 1, 1, 0)
+[node name="PrimaryInput" parent="MainVBox" unique_id=2045842375 instance=ExtResource("3_mg6t5")]
 layout_mode = 2
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../Back")
 focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../Remap")
+focus_next = NodePath("../Remap")
+focus_previous = NodePath("../Back")
+header_text = "Primary Input"
+cycle_option_text = "Keyboard|Controller|Keyboard + Mouse"
+auto_select_mode = true
+grab_focus_on_load = true
+
+[node name="Remap" parent="MainVBox" unique_id=502255249 instance=ExtResource("2_mn8gm")]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../PrimaryInput")
+focus_neighbor_right = NodePath(".")
 focus_neighbor_bottom = NodePath("../Default")
 focus_next = NodePath("../Default")
-focus_previous = NodePath("../Back")
+focus_previous = NodePath("../PrimaryInput")
 button_text = "Remap controls"
-quick_load_layer = "SetControls"
-grab_focus_on_load = true
+quick_load_layer = "ControlRemap"
 hide_frame = true
 
 [node name="HSeparator" type="HSeparator" parent="MainVBox" unique_id=1727066644]
@@ -73,8 +86,8 @@ layout_mode = 2
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../ConOptions")
 focus_neighbor_right = NodePath(".")
-focus_neighbor_bottom = NodePath("../Remap")
-focus_next = NodePath("../Remap")
+focus_neighbor_bottom = NodePath("../PrimaryInput")
+focus_next = NodePath("../PrimaryInput")
 focus_previous = NodePath("../ConOptions")
 button_text = "Back to options"
 back_one_layer = true
@@ -93,4 +106,5 @@ offset_bottom = 262.0
 stream = ExtResource("5_qhi02")
 bus = &"Sfx"
 
+[connection signal="option_cycled" from="MainVBox/PrimaryInput" to="MainVBox" method="_on_primary_input_cycled"]
 [connection signal="button_pressed" from="MainVBox/Default" to="MainVBox" method="on_reset_defaults"]

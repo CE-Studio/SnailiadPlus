@@ -38,6 +38,8 @@ enum ShakeSetting {
 var shake_setting:ShakeSetting = ShakeSetting.ON
 var igt_flash_elapsed:float = 0.0
 var igt_flash_col:Color = Statics.get_color(Vector2i(2, 4))
+var reticle_visible:bool = false
+var global_reticle_pos:Vector2 = Vector2.ZERO
 
 static var instance:UICore
 
@@ -68,6 +70,7 @@ static var instance:UICore
 @export var rush_igt_text:SnailyText
 @export var input_display:InputDisplay
 @export var area_bookend_frames:SpriteFrames
+@export var reticle:SnailySprite2D
 #endregion
 
 
@@ -128,12 +131,12 @@ func _process(delta: float) -> void:
 		heart_group.modulate.a = 0.25
 	else:
 		heart_group.modulate.a = 1.0
+	
+	if SInput.active_con_mode == 2:
+		set_reticle_position(SInput.last_mouse_pos + _tl.position)
 
 
 func configure_for_aspect_ratio(ratio_id:int) -> void:
-	#ProjectSettings.set_setting("display/window/size/viewport_height", Statics.ASPECT_RATIOS[ratio_id].x)
-	#ProjectSettings.set_setting("display/window/size/viewport_width", Statics.ASPECT_RATIOS[ratio_id].y)
-	#DisplayServer.window_set_size(Statics.ASPECT_RATIOS[ratio_id])
 	var offset = Statics.ASPECT_RATIO_OFFSETS[ratio_id] * 0.5
 	_tl.position = -offset
 	_tr.position = Vector2(400 + offset.x, -offset.y)
@@ -141,7 +144,6 @@ func configure_for_aspect_ratio(ratio_id:int) -> void:
 	_br.position = Vector2(400 + offset.x, 240 + offset.y)
 	set_border_anim(ratio_id)
 	canvas.offset = offset
-	canvas_offset = offset
 
 
 func set_all_visibility_from_settings() -> void:
@@ -358,3 +360,19 @@ func show_tutorial(id:int) -> void:
 	new_tut.position = Vector2(48.0, -24.0)
 	_bl.add_child(new_tut)
 	new_tut.set_active_tutorial(id)
+
+
+func set_reticle_visibility(state:bool) -> void:
+	reticle_visible = state
+	reticle.visible = state
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN if state else Input.MOUSE_MODE_VISIBLE
+
+
+func set_reticle_position(pos:Vector2) -> void:
+	reticle.position = pos
+	global_reticle_pos = pos + UICore.instance.position
+
+
+func play_reticle_shoot() -> void:
+	reticle.play("shoot")
+	reticle.autoplay_next = "default"

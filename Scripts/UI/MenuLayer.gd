@@ -11,6 +11,7 @@ const MOVE_RATE = 20.0
 @export var save_general_on_close:bool = false
 @export var hide_global_menu_assets:bool = false
 @export_range(0.0, 1.0, 0.01) var selector_opacity:float = 1.0
+@export var allow_backout_with_uiback:bool = true
 
 signal layer_focused
 

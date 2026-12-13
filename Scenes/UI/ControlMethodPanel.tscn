@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://5ovypeyp04p5"]
+
+[ext_resource type="Script" uid="uid://dqt4uo3ejug3v" path="res://Scripts/Classes/SnailyText.gd" id="1_s6fns"]
+[ext_resource type="Script" uid="uid://dlcyxnhaeraxh" path="res://Scripts/UI/ControlMethodPanel.gd" id="1_xsbwf"]
+[ext_resource type="PackedScene" uid="uid://cethpj66nvp1o" path="res://Scenes/UI/ActionSnailyButton.tscn" id="2_xsbwf"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5gfyg"]
+load_path = "res://.godot/imported/Panel.png-b67fdea8fd27a85ac7e844d6082244d8.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tcerp"]
+texture = SubResource("CompressedTexture2D_5gfyg")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="ControlMethodPanel" type="PanelContainer" unique_id=1026202867 node_paths=PackedStringArray("button_key", "button_con", "button_km")]
+offset_right = 16.0
+offset_bottom = 16.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_tcerp")
+script = ExtResource("1_xsbwf")
+button_key = NodePath("VBoxContainer/Keyboard")
+button_con = NodePath("VBoxContainer/Controller")
+button_km = NodePath("VBoxContainer/Keymouse")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=581469205]
+layout_mode = 2
+
+[node name="Header" type="RichTextLabel" parent="VBoxContainer" unique_id=1158007472]
+custom_minimum_size = Vector2(250, 0)
+clip_contents = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "Welcome to Snailiad+!!"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+script = ExtResource("1_s6fns")
+max_width = 250
+border_scale = 1
+metadata/_custom_type_script = "uid://dqt4uo3ejug3v"
+
+[node name="Subheader" type="RichTextLabel" parent="VBoxContainer" unique_id=1393393867]
+custom_minimum_size = Vector2(250, 0)
+clip_contents = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/line_separation = 0
+theme_override_font_sizes/normal_font_size = 8
+bbcode_enabled = true
+text = "How would you prefer to play?
+(Don't worry, you can change this later)"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+script = ExtResource("1_s6fns")
+max_width = 250
+text_scale = 1
+border_scale = 1
+metadata/_custom_type_script = "uid://dqt4uo3ejug3v"
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer" unique_id=125544293]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+
+[node name="Keyboard" parent="VBoxContainer" unique_id=1748040070 instance=ExtResource("2_xsbwf")]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../Keymouse")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../Controller")
+focus_next = NodePath("../Controller")
+focus_previous = NodePath("../Keymouse")
+button_text = "Keyboard"
+
+[node name="Controller" parent="VBoxContainer" unique_id=768595790 instance=ExtResource("2_xsbwf")]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../Keyboard")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../Keymouse")
+focus_next = NodePath("../Keymouse")
+focus_previous = NodePath("../Keyboard")
+button_text = "Controller"
+
+[node name="Keymouse" parent="VBoxContainer" unique_id=389632633 instance=ExtResource("2_xsbwf")]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../Controller")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../Keyboard")
+focus_next = NodePath("../Keyboard")
+focus_previous = NodePath("../Controller")
+button_text = "Keyboard + mouse"
+
+[connection signal="button_pressed" from="VBoxContainer/Keyboard" to="." method="_on_key_pressed"]
+[connection signal="button_pressed" from="VBoxContainer/Controller" to="." method="_on_con_pressed"]
+[connection signal="button_pressed" from="VBoxContainer/Keymouse" to="." method="_on_km_pressed"]

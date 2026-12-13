@@ -16,9 +16,9 @@ const UNLOCK_LAYER:PackedScene = preload("uid://bkj4in7wvipoi")
 
 var is_main_awaiting_input:bool = false
 var version_panel_active:bool = false
+var control_panel_active:bool = false
 var input_delay_timer:float = -2.25
 var click_play_text:SnailyText
-var version_panel:ContextPanel
 var active_layers:int
 var active_layer:MenuLayer
 var selector_y_offset:float
@@ -39,11 +39,15 @@ var music:AudioStreamPlayer
 @export var selectors:Array[SnailySprite2D]
 @export var save_icon:SnailySprite2D
 @export var color_cover:ColorCover
+@export var version_panel:ContextPanel
+@export var control_method_panel:ControlMethodPanel
 #endregion
 
 
 func _ready() -> void:
 	save_icon.visible = false
+	if control_method_panel:
+		control_method_panel.menu = self
 
 	var number_str:String = Statics.parse_version_to_text_string(ProjectSettings.get_setting("application/config/version"))
 	var version_str:String = tr(&"Engine version") + "\n" + number_str
@@ -61,20 +65,28 @@ func _ready() -> void:
 			var saved_ver := Statics.parse_version_to_array(ProjectSettings.get_setting("application/config/old_version"))
 			var current_ver := Statics.parse_version_to_array(ProjectSettings.get_setting("application/config/version"))
 			var ver_compare := Statics.compare_versions(saved_ver, current_ver)
+			var show_ctrl:bool = ProjectSettings.get_setting("game/control/control_method") == -1
 			if ver_compare == 1:
-				version_panel = $"VersionWarnPanel"
 				version_panel.add_header(tr(&"Woah there!!"), 2)
 				version_panel.set_text(tr(&"Looks like your current save is from a newer version of the game! Are you sure you wanna continue playing this version? Some data might get erased!! I'd recommend backing it up before continuing!"), 1)
-				version_panel.add_button(tr(&"Yeah, let me in!"), spawn_menu)
+				version_panel.add_button(tr(&"Yeah, let me in!"),
+					control_method_panel.show_panel if show_ctrl else spawn_menu)
 				version_panel.can_focus = true
+				version_panel_active = true
 				color_cover.set_new_fade(Color(0.0, 0.0, 0.0, 1.0), Color(0.0, 0.0, 0.0, 0.4), 0.5)
+			elif show_ctrl:
+				version_panel.queue_free()
+				control_method_panel.show_panel()
+				control_panel_active = true
 			else:
-				$"VersionWarnPanel".queue_free()
+				version_panel.queue_free()
+				control_method_panel.queue_free()
 				is_main_awaiting_input = true
 
 			click_play_text = $"ClickPlay"
 			click_play_text.set_snaily_text(tr(&"Click or press %s or %s to play!!") % [
-				SInput.get_icon_as_bbcode(SInput.Inputs.UI_ACCEPT, "", 0), SInput.get_icon_as_bbcode(SInput.Inputs.UI_ACCEPT, "", 1)
+				SInput.get_icon_as_bbcode(SInput.Inputs.UI_ACCEPT, "", 0),
+				SInput.get_icon_as_bbcode(SInput.Inputs.UI_ACCEPT, "", 1)
 			])
 			click_play_text.add_border(1)
 			click_play_text.add_shadow(2)
@@ -82,6 +94,7 @@ func _ready() -> void:
 			title.position.y = TITLE_REST_Y
 			$"ClickPlay".queue_free()
 			$"VersionWarnPanel".queue_free()
+			control_method_panel.queue_free()
 			is_main_awaiting_input = false
 			spawn_menu()
 			_check_unlocks()
@@ -107,10 +120,11 @@ func _process(delta: float) -> void:
 				spawn_menu()
 				is_main_awaiting_input = false
 				_check_unlocks()
-	elif not is_main_awaiting_input:
+	elif not is_main_awaiting_input and not version_panel_active and not control_panel_active:
 		if is_main_menu:
 			title.position.y = lerpf(title.position.y, TITLE_REST_Y, TITLE_MOVE_RATE * delta)
-		if ((SInput.input_just_pressed(SInput.Inputs.PAUSE) or SInput.input_just_pressed(SInput.Inputs.UI_BACK))
+		if ((SInput.input_just_pressed(SInput.Inputs.PAUSE)
+		or (SInput.input_just_pressed(SInput.Inputs.UI_BACK) and active_layer.allow_backout_with_uiback))
 		and spawn_buffer_frames <= 0 and read_esc):
 			selector_y_offset = 0
 			if active_layers > 1 or not is_main_menu:
@@ -127,7 +141,8 @@ func _process(delta: float) -> void:
 			var destination = focused_node.global_position
 			if destination.x > -230: # I hate that I have to do this to fix the weird left jump on first load
 				destination.y += (focused_node.size.y * 0.5) + SELECTOR_OFFSET.y
-				destination.y -= active_layer.position.y
+				if active_layer:
+					destination.y -= active_layer.position.y
 				destination.y += selector_y_offset
 				match i:
 					0: destination.x -= SELECTOR_OFFSET.x
@@ -160,8 +175,8 @@ func _process(delta: float) -> void:
 		var rate_delta := HIDE_FADE_RATE * delta
 		var asset_a = title.modulate.a
 		var selector_a = selectors[0].modulate.a
-		var selector_target_a = active_layer.selector_opacity
-		if active_layer.hide_global_menu_assets:
+		var selector_target_a = active_layer.selector_opacity if active_layer else 1.0
+		if active_layer and active_layer.hide_global_menu_assets:
 			title.modulate.a = lerp(asset_a, 0.0, rate_delta)
 			version_text.modulate.a = lerp(asset_a, 0.0, rate_delta)
 		else:
@@ -180,12 +195,16 @@ func set_selector_anim(id:int) -> void:
 
 
 func spawn_menu() -> void:
+	version_panel_active = false
+	control_panel_active = false
 	if is_main_menu:
 		if click_play_text:
 			click_play_text.queue_free()
 		if version_panel:
 			version_panel.queue_free()
 			$"ColorCover".set_new_fade($"ColorCover".end_color, Color(0.0, 0.0, 0.0, 0.0), 0.25)
+		if control_method_panel:
+			control_method_panel.queue_free()
 		if not Statics.main_menu_booted_once:
 			Statics.save_general()
 			Statics.current_profile = Statics.data_profile1.duplicate(true)
@@ -247,6 +266,7 @@ func clear_top_layer(_value) -> MenuLayer:
 		#endregion
 		active_layer = second_top_layer
 		second_top_layer.layer_focused.emit()
+		spawn_buffer_frames = 2
 		return second_top_layer
 	elif active_layers == 1 and not is_main_menu:
 		UICore.instance.pause_layer.unpause_fade_out()

@@ -37,6 +37,7 @@ func show_bubble() -> void:
 	sprite.play(direction + "_opening")
 	sprite.autoplay_next = direction + "_open"
 	elapsed = 0.0
+	_update_text()
 
 
 func hide_bubble() -> void:
@@ -50,7 +51,8 @@ func hide_bubble() -> void:
 
 
 func _update_text() -> void:
-	text.set_snaily_text(SInput.get_icon_as_bbcode(SInput.Inputs.SPEAK))
+	text.set_snaily_text(SInput.get_icon_as_bbcode(SInput.Inputs.SPEAK, "",
+		ProjectSettings.get_setting("game/control/control_method")))
 
 
 func _on_sprite_anim_updated() -> void:

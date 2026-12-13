@@ -11,6 +11,7 @@ var panel_up:bool = false
 
 
 func _ready() -> void:
+	$"PrimaryInput".remote_set_option(max(ProjectSettings.get_setting("game/control/control_method"), 0))
 	panel.modulate.a = 0
 	panel.call_deferred("set_text", tr(&"Are you sure you want to reset all binds?"), 1)
 	panel.call_deferred("add_button", tr(&"No"), _on_panel_no, false)
@@ -28,6 +29,11 @@ func _process(delta: float) -> void:
 		layer.menu.selector_y_offset = 0
 
 
+func _on_primary_input_cycled(_value) -> void:
+	ProjectSettings.set_setting("game/control/control_method", _value)
+	SInput.active_con_mode = _value
+
+
 func on_reset_defaults(_value) -> void:
 	_focus_panel()
 
@@ -38,6 +44,9 @@ func _on_panel_no(_value) -> void:
 
 func _on_panel_yes(_value) -> void:
 	ProjectSettings.set_setting("game/control/controls", SInput.DEFAULTS.duplicate())
+	ProjectSettings.set_setting("game/control/controls_keyboard", SInput.DEFAULTS_KEYBOARD.duplicate())
+	ProjectSettings.set_setting("game/control/controls_controller", SInput.DEFAULTS_CONTROLLER.duplicate())
+	ProjectSettings.set_setting("game/control/controls_keymouse", SInput.DEFAULTS_KEYMOUSE.duplicate())
 	layer.menu.save_general()
 	SInput.rebind_all()
 	sfx_default.play()

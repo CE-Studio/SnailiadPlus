@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://kp4xi15ph1k2"]
+
+[ext_resource type="Script" uid="uid://ctjp7bvs7a7gg" path="res://Scripts/UI/MenuLayer.gd" id="1_h8njv"]
+[ext_resource type="PackedScene" uid="uid://cethpj66nvp1o" path="res://Scenes/UI/ActionSnailyButton.tscn" id="3_d0h51"]
+
+[node name="ControlOptions" type="Node2D" unique_id=350374471]
+script = ExtResource("1_h8njv")
+save_general_on_close = true
+
+[node name="MainVBox" type="VBoxContainer" parent="." unique_id=1557214152]
+custom_minimum_size = Vector2(400, 0)
+offset_top = 70.0
+offset_right = 400.0
+offset_bottom = 220.0
+alignment = 1
+
+[node name="Keyboard" parent="MainVBox" unique_id=502255249 instance=ExtResource("3_d0h51")]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../Back")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../Controller")
+focus_next = NodePath("../Controller")
+focus_previous = NodePath("../Back")
+button_text = "Keyboard"
+quick_load_layer = "SetControlsKeyboard"
+grab_focus_on_load = true
+hide_frame = true
+
+[node name="Controller" parent="MainVBox" unique_id=1586395500 instance=ExtResource("3_d0h51")]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../Keyboard")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../KeyboardMouse")
+focus_next = NodePath("../KeyboardMouse")
+focus_previous = NodePath("../KeyboardMouse")
+button_text = "Controller"
+quick_load_layer = "SetControlsController"
+hide_frame = true
+
+[node name="KeyboardMouse" parent="MainVBox" unique_id=727110493 instance=ExtResource("3_d0h51")]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../Controller")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../Back")
+focus_next = NodePath("../Back")
+focus_previous = NodePath("../Controller")
+button_text = "Keyboard + Mouse"
+quick_load_layer = "SetControlsKeymouse"
+hide_frame = true
+
+[node name="HSeparator2" type="HSeparator" parent="MainVBox" unique_id=1585497284]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Back" parent="MainVBox" unique_id=276820752 instance=ExtResource("3_d0h51")]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../KeyboardMouse")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../Keyboard")
+focus_next = NodePath("../Keyboard")
+focus_previous = NodePath("../KeyboardMouse")
+button_text = "Back"
+back_one_layer = true
+hide_frame = true
+
+[connection signal="button_pressed" from="MainVBox/Controller" to="MainVBox" method="on_reset_defaults"]

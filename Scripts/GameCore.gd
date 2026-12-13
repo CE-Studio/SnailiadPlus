@@ -40,6 +40,7 @@ func _ready() -> void:
 		add_child(RushManager.new())
 	SInput.update_all_deadzones()
 	_resolve_stacking()
+	UICore.instance.set_reticle_visibility(SInput.active_con_mode == 2)
 
 
 func _process(delta: float) -> void:

@@ -8,18 +8,17 @@ extends SnailyButton
 #region Variabes
 #@export var bind:StringName = &""
 @export var bind:SInput.Inputs = SInput.Inputs.LEFT
+@export var controller:bool = false
+@export var mouse_allowed:bool = false
+@export var secondary_active:bool = true
 
-const SLOT_COUNT:int = 4
+const SLOT_COUNT:int = 2
 const BIND_STR:String = "menu_option_controls_%s"
 const BIND_BBCODE:String = "ctrl__%s"
 const FOCUS_FLASH_SPEED:float = 6.5
 
 signal pressed(value:int)
 
-## Byte representation of the active state of each bind cell in this button.[br]
-## For easy readability, the byte is logged in reverse--1 (0001) represents the left cell
-## and 8 (1000) represents the right cell
-var active_buttons:int = 0
 ## String representation of the control being set. This is what's displayed on the button
 var bind_str:String = ""
 ## The color that the currently selected cell will flash, assuming this button has focus
@@ -33,22 +32,20 @@ var slots_moused_over:int = 0:
 		mouse_over = slots_moused_over > 0
 ## Tracks which horizontal input was last handled, to prevent incorrect repeated inputs on subsequent frames
 var scroll_state:int = 0
+## The currently active control mode, to determine what inputs should be checked for and parsed
+var input_type:int = 0
 
 ## [SnailyText] component used to display which action this button is set to configure
 @onready var text:SnailyText = $"PanelContainer/HBoxContainer/Label/MarginContainer/SnailyText"
 ## Reference array to the [PanelContainer] nodes for each bind cell
 @onready var bind_frames:Array[PanelContainer] = [
-	$"PanelContainer/HBoxContainer/PriKey",
-	$"PanelContainer/HBoxContainer/SecKey",
-	$"PanelContainer/HBoxContainer/PriCon",
-	$"PanelContainer/HBoxContainer/SecCon",
+	$"PanelContainer/HBoxContainer/Primary",
+	$"PanelContainer/HBoxContainer/Secondary",
 ]
 ## Reference array to the [SnailyText] nodes within each bind cell
 @onready var bind_icons:Array[SnailyText] = [
-	$"PanelContainer/HBoxContainer/PriKey/MarginContainer/SnailyText",
-	$"PanelContainer/HBoxContainer/SecKey/MarginContainer/SnailyText",
-	$"PanelContainer/HBoxContainer/PriCon/MarginContainer/SnailyText",
-	$"PanelContainer/HBoxContainer/SecCon/MarginContainer/SnailyText",
+	$"PanelContainer/HBoxContainer/Primary/MarginContainer/SnailyText",
+	$"PanelContainer/HBoxContainer/Secondary/MarginContainer/SnailyText",
 ]
 #endregion
 
@@ -62,7 +59,7 @@ func _ready() -> void:
 		text.set_snaily_text(bind_str)
 	else:
 		text.set_snaily_text(SInput.get_input_tr_str(bind))
-		setup_bind_icons()
+		setup_bind_icons.call_deferred()
 		focus_flash_color = Statics.get_color(Vector2i(1, 8))
 
 
@@ -112,34 +109,31 @@ func _check_right() -> bool:
 
 ## Initialized each bind cell in accordance with the input this button has been set to configure
 func setup_bind_icons() -> void:
-	var events:Array = SInput.pull_action(bind)
-	var event_ptr:int = 0
-	var event_slots:int = SInput.INPUT_SLOTS[bind]
-
-	active_buttons = 0
-	for i in [ 8, 4, 2, 1 ]:
-		if event_slots & i > 0:
-			active_buttons += i
-			var event = events[event_ptr]
-			var event_str:String = ""
-			if i > 2:
-				event_str = SInput.get_key_icon(event)
+	var events:Array = SInput.pull_action(bind, parent_layer.meta_info[2])
+	var use_second_slot:bool = events.size() >= 2 and secondary_active
+	
+	for i in range(2 if use_second_slot else 1):
+		var event = events[i]
+		var event_str:String = ""
+		if controller:
+			if event is Vector2 or event is Vector2i:
+				event_str = SInput.get_axis_icon(event)
 			else:
-				if event is Vector2 or event is Vector2i:
-					event_str = SInput.get_axis_icon(event)
-				else:
-					event_str = SInput.get_button_icon(event)
-			#bind_icons[event_ptr].set_snaily_text(BIND_BBCODE % event_str)
-			bind_icons[event_ptr].set_snaily_text(SInput.get_icon_as_bbcode_from_string(event_str))
+				event_str = SInput.get_button_icon(event)
 		else:
-			bind_frames[event_ptr].modulate.a = 0
-		event_ptr += 1
+			if event is Vector2 or event is Vector2i:
+				event_str = SInput.get_mouse_icon(event)
+			else:
+				event_str = SInput.get_key_icon(event)
+		bind_icons[i].set_snaily_text(SInput.get_icon_as_bbcode_from_string(event_str))
+	
+	if not use_second_slot:
+		bind_frames[1].modulate.a = 0.0
 
 
 ## Returns [code]true[/code] if the queried bind cell is selectable on this button
 func check_slot_active(slot_id:int) -> bool:
-	var bitwise_id = 1 << abs(slot_id - SLOT_COUNT + 1)
-	return bitwise_id & active_buttons > 0
+	return slot_id == 0 or secondary_active
 
 
 ## Shifts focus to the next available leftward cell. If none are available, focus wraps
@@ -185,7 +179,7 @@ func _on_exit_focus() -> void:
 
 ## Called when the mouse rolls over slot 0 (left) and alerts the button and parent layer
 func _on_mouse_entered_0() -> void:
-	if check_slot_active(0):
+	if check_slot_active(0) and can_focus:
 		parent_layer.meta_info[0] = 0
 		if focused:
 			sfx_focus.play()
@@ -196,7 +190,7 @@ func _on_mouse_entered_0() -> void:
 
 ## Called when the mouse rolls over slot 1 (middle-left) and alerts the button and parent layer
 func _on_mouse_entered_1() -> void:
-	if check_slot_active(1):
+	if check_slot_active(1) and can_focus:
 		parent_layer.meta_info[0] = 1
 		if focused:
 			sfx_focus.play()
@@ -207,7 +201,7 @@ func _on_mouse_entered_1() -> void:
 
 ## Called when the mouse rolls over slot 2 (middle-right) and alerts the button and parent layer
 func _on_mouse_entered_2() -> void:
-	if check_slot_active(2):
+	if check_slot_active(2) and can_focus:
 		parent_layer.meta_info[0] = 2
 		if focused:
 			sfx_focus.play()
@@ -218,7 +212,7 @@ func _on_mouse_entered_2() -> void:
 
 ## Called when the mouse rolls over slot 3 (right) and alerts the button and parent layer
 func _on_mouse_entered_3() -> void:
-	if check_slot_active(3):
+	if check_slot_active(3) and can_focus:
 		parent_layer.meta_info[0] = 3
 		if focused:
 			sfx_focus.play()

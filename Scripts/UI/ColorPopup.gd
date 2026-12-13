@@ -16,7 +16,7 @@ var max_lifetime:float = 4.5
 var color_list:Array[Color] = []
 var children:Array = []
 
-@onready var text:SnailyText = $"SnailyText"
+@export var text:SnailyText
 #endregion
 
 

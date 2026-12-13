@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://cru0emvn3ahhn" path="res://Scripts/UI/HeartGroup.gd" id="10_f6kcx"]
 [ext_resource type="Texture2D" uid="uid://b0fnu24nhvtyc" path="res://Assets/Images/UI/Heart.png" id="11_umg6w"]
 [ext_resource type="Texture2D" uid="uid://chcrert5qpjgt" path="res://Assets/Images/UI/SaveIcon.png" id="14_kf05q"]
+[ext_resource type="Texture2D" uid="uid://bipu7bniqnvfx" path="res://Assets/Images/UI/Reticle.png" id="15_adkld"]
 [ext_resource type="Script" uid="uid://boee2837la0pr" path="res://Scripts/Classes/SnailySprite.gd" id="15_cac8p"]
 [ext_resource type="PackedScene" uid="uid://dd51oitsi3hyq" path="res://Scenes/internals/DarknessLayer.tscn" id="18_adkld"]
 
@@ -2896,7 +2897,34 @@ animations = [{
 "speed": 1.0
 }]
 
-[node name="CameraLayer" type="Node2D" unique_id=1777678961 node_paths=PackedStringArray("_tl", "_tr", "_bl", "_br", "cam", "canvas", "heart_group", "color_cover", "save_icon", "bestiary_icon", "minimap", "border", "darkness_layer", "popup_layer", "pause_layer", "particle_layer", "achievement_core", "weapon_icons", "igt", "igt_text", "fps", "fps_text", "rush_igt", "rush_igt_text", "input_display")]
+[sub_resource type="AtlasTexture" id="AtlasTexture_pymde"]
+atlas = ExtResource("15_adkld")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qjv03"]
+atlas = ExtResource("15_adkld")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wbo4q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pymde")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qjv03")
+}],
+"loop": 0,
+"name": &"shoot",
+"speed": 30.0
+}]
+
+[node name="CameraLayer" type="Node2D" unique_id=1777678961 node_paths=PackedStringArray("_tl", "_tr", "_bl", "_br", "cam", "canvas", "heart_group", "color_cover", "save_icon", "bestiary_icon", "minimap", "border", "darkness_layer", "popup_layer", "pause_layer", "particle_layer", "achievement_core", "weapon_icons", "igt", "igt_text", "fps", "fps_text", "rush_igt", "rush_igt_text", "input_display", "reticle")]
 z_index = 1000
 z_as_relative = false
 script = ExtResource("1_vjeh6")
@@ -2926,6 +2954,7 @@ rush_igt = NodePath("CanvasLayer/TR/BossRushTime")
 rush_igt_text = NodePath("CanvasLayer/TR/BossRushTime/Text")
 input_display = NodePath("CanvasLayer/BL/InputDisplay")
 area_bookend_frames = SubResource("SpriteFrames_umg6w")
+reticle = NodePath("CanvasLayer/Reticle")
 
 [node name="CamAlignedParticleLayer" type="Node2D" parent="." unique_id=1391776281]
 
@@ -3024,6 +3053,11 @@ max_width = 300
 border_scale = 1
 
 [node name="PopupLayer" type="Node2D" parent="CanvasLayer" unique_id=412208806]
+
+[node name="Reticle" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=22627705]
+sprite_frames = SubResource("SpriteFrames_wbo4q")
+script = ExtResource("15_cac8p")
+metadata/_custom_type_script = "uid://boee2837la0pr"
 
 [node name="ColorCover" parent="CanvasLayer" unique_id=283330542 instance=ExtResource("7_ygllc")]
 process_mode = 3

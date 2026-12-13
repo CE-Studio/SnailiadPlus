@@ -34,13 +34,17 @@ func _ready() -> void:
 	Statics.save_all()
 
 	# If control array is empty, set default controls
-	var ctrls:Array = ProjectSettings.get_setting("game/control/controls")
-	if ctrls.size() == 0:
-		ProjectSettings.set_setting("game/control/controls", SInput.DEFAULTS.duplicate())
-	elif ctrls.size() < SInput.DEFAULTS.size():
-		for i in range(ctrls.size(), SInput.DEFAULTS.size()):
-			ctrls.append(SInput.DEFAULTS[i])
-		ProjectSettings.set_setting("game/control/controls", ctrls)
+	_load_ctrl_array("game/control/controls", SInput.DEFAULTS)
+	_load_ctrl_array("game/control/controls_keyboard", SInput.DEFAULTS_KEYBOARD)
+	_load_ctrl_array("game/control/controls_controller", SInput.DEFAULTS_CONTROLLER)
+	_load_ctrl_array("game/control/controls_keymouse", SInput.DEFAULTS_KEYMOUSE)
+	#var ctrls:Array = ProjectSettings.get_setting("game/control/controls")
+	#if ctrls.size() == 0:
+	#	ProjectSettings.set_setting("game/control/controls", SInput.DEFAULTS.duplicate())
+	#elif ctrls.size() < SInput.DEFAULTS.size():
+	#	for i in range(ctrls.size(), SInput.DEFAULTS.size()):
+	#		ctrls.append(SInput.DEFAULTS[i])
+	#	ProjectSettings.set_setting("game/control/controls", ctrls)
 
 	# Set important game systems according to newly loaded data
 	_set_game_settings()
@@ -51,6 +55,16 @@ func _process(_delta: float) -> void:
 		sounds_played_this_frame.clear()
 	#if SInput.check_input(SInput.Inputs.SPEAK, true):
 	#	GameCore.instance.add_child(load("res://Scenes/UI/EndingComponents/EndingFade.tscn").instantiate())
+
+
+func _load_ctrl_array(setting_path:String, defaults_array:Array) -> void:
+	var ctrls:Array = ProjectSettings.get_setting(setting_path)
+	if ctrls.size() == 0:
+		ProjectSettings.set_setting(setting_path, defaults_array.duplicate())
+	elif ctrls.size() < defaults_array.size():
+		for i in range(ctrls.size(), defaults_array.size()):
+			ctrls.append(defaults_array[i])
+		ProjectSettings.set_setting(setting_path, ctrls)
 
 
 func _set_game_settings() -> void:

@@ -96,6 +96,10 @@ control/deadzone_aim=0.3
 visuals/opaque_afterimages=false
 world/damage_numbers=false
 world/breakable_hints=false
+control/control_method=-1
+control/controls_keyboard=[]
+control/controls_controller=[]
+control/controls_keymouse=[]
 
 [gui]
 

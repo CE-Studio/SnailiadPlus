@@ -45,6 +45,7 @@ func pause_fade_in() -> void:
 	SInput.update_all_deadzones(SInput.MENU_DEADZONE)
 	cam.color_cover.set_new_fade(cam.color_cover.modulate, Color(0.0, 0.0, 0.0, 0.6), 0.25)
 	cam.popup_layer.visible = false
+	cam.set_reticle_visibility(false)
 	if subscreen:
 		subscreen = null
 
@@ -54,6 +55,7 @@ func pause_no_fade() -> void:
 	Statics.is_any_game_menu_open = true
 	SInput.update_all_deadzones(SInput.MENU_DEADZONE)
 	cam.popup_layer.visible = false
+	cam.set_reticle_visibility(false)
 	if subscreen:
 		subscreen = null
 
@@ -73,3 +75,4 @@ func unpause_fade_out() -> void:
 	cam.shake_setting = ProjectSettings.get_setting("game/visuals/screen_shake")
 	game.current_room.set_environment_visibility()
 	game.current_room.update_hint_layer_visibility()
+	cam.set_reticle_visibility(SInput.active_con_mode == 2)

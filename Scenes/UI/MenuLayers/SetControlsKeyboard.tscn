@@ -1,0 +1,286 @@
+[gd_scene format=3 uid="uid://bn8h07giuvmhu"]
+
+[ext_resource type="Script" uid="uid://ctjp7bvs7a7gg" path="res://Scripts/UI/MenuLayer.gd" id="1_js5bs"]
+[ext_resource type="Script" uid="uid://bn5sbi8f4q16t" path="res://Scripts/UI/MenuLayers/SetControls.gd" id="2_o0hvi"]
+[ext_resource type="StyleBox" uid="uid://cu8hefgxulc2b" path="res://Resources/ScrollStylebox.tres" id="3_1nls3"]
+[ext_resource type="PackedScene" uid="uid://3mo5lvbvrnk3" path="res://Scenes/UI/BindSnailyButton.tscn" id="4_l5ddb"]
+[ext_resource type="PackedScene" uid="uid://cethpj66nvp1o" path="res://Scenes/UI/ActionSnailyButton.tscn" id="5_tu4fb"]
+[ext_resource type="PackedScene" uid="uid://b3wkjy4ddoab4" path="res://Scenes/UI/ContextPanel.tscn" id="6_nyy3l"]
+
+[node name="SetControlsKeyboard" type="Node2D" unique_id=1331452392]
+script = ExtResource("1_js5bs")
+hide_global_menu_assets = true
+
+[node name="MainVBox" type="VBoxContainer" parent="." unique_id=1281443004]
+custom_minimum_size = Vector2(400, 0)
+offset_top = 16.0
+offset_right = 400.0
+offset_bottom = 236.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+alignment = 1
+script = ExtResource("2_o0hvi")
+
+[node name="Header" parent="MainVBox" unique_id=1748040070 instance=ExtResource("5_tu4fb")]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../ScrollContainer/VBoxContainer/UIBack")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../ScrollContainer/VBoxContainer/Left")
+focus_next = NodePath("../ScrollContainer/VBoxContainer/Left")
+focus_previous = NodePath("../ScrollContainer/VBoxContainer/UIBack")
+button_text = "Keyboard Configuration"
+disabled = true
+hide_frame = true
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MainVBox" unique_id=1762463541]
+custom_minimum_size = Vector2(0, 160)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = ExtResource("3_1nls3")
+follow_focus = true
+scroll_horizontal_custom_step = 1.0
+scroll_vertical_custom_step = 1.0
+horizontal_scroll_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainVBox/ScrollContainer" unique_id=1685523557]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Left" parent="MainVBox/ScrollContainer/VBoxContainer" unique_id=1442572934 instance=ExtResource("4_l5ddb")]
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../../../Back")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../Right")
+focus_next = NodePath("../../../Back")
+focus_previous = NodePath("../Right")
+mouse_allowed = true
+grab_focus_on_load = true
+
+[node name="Right" parent="MainVBox/ScrollContainer/VBoxContainer" unique_id=10511934 instance=ExtResource("4_l5ddb")]
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../Left")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../Up")
+focus_next = NodePath("../Up")
+focus_previous = NodePath("../Left")
+bind = 1
+mouse_allowed = true
+
+[node name="Up" parent="MainVBox/ScrollContainer/VBoxContainer" unique_id=713137147 instance=ExtResource("4_l5ddb")]
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../Right")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../Down")
+focus_next = NodePath("../Down")
+focus_previous = NodePath("../Right")
+bind = 2
+mouse_allowed = true
+
+[node name="Down" parent="MainVBox/ScrollContainer/VBoxContainer" unique_id=462052229 instance=ExtResource("4_l5ddb")]
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../Up")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../Jump")
+focus_next = NodePath("../Jump")
+focus_previous = NodePath("../Up")
+bind = 3
+mouse_allowed = true
+
+[node name="Jump" parent="MainVBox/ScrollContainer/VBoxContainer" unique_id=1834767749 instance=ExtResource("4_l5ddb")]
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../Down")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../Shoot")
+focus_next = NodePath("../Shoot")
+focus_previous = NodePath("../Down")
+bind = 4
+mouse_allowed = true
+
+[node name="Shoot" parent="MainVBox/ScrollContainer/VBoxContainer" unique_id=18540116 instance=ExtResource("4_l5ddb")]
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../Jump")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../Strafe")
+focus_next = NodePath("../Strafe")
+focus_previous = NodePath("../Jump")
+bind = 5
+mouse_allowed = true
+
+[node name="Strafe" parent="MainVBox/ScrollContainer/VBoxContainer" unique_id=788998312 instance=ExtResource("4_l5ddb")]
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../Shoot")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../Speak")
+focus_next = NodePath("../Speak")
+focus_previous = NodePath("../Shoot")
+bind = 6
+mouse_allowed = true
+
+[node name="Speak" parent="MainVBox/ScrollContainer/VBoxContainer" unique_id=1712273796 instance=ExtResource("4_l5ddb")]
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../Strafe")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../Gravity")
+focus_next = NodePath("../Gravity")
+focus_previous = NodePath("../Strafe")
+bind = 7
+mouse_allowed = true
+
+[node name="Gravity" parent="MainVBox/ScrollContainer/VBoxContainer" unique_id=1399199805 instance=ExtResource("4_l5ddb")]
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../Speak")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../Shield")
+focus_next = NodePath("../Shield")
+focus_previous = NodePath("../Speak")
+bind = 8
+mouse_allowed = true
+
+[node name="Shield" parent="MainVBox/ScrollContainer/VBoxContainer" unique_id=248408379 instance=ExtResource("4_l5ddb")]
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../Gravity")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../Pause")
+focus_next = NodePath("../Pause")
+focus_previous = NodePath("../Gravity")
+bind = 24
+mouse_allowed = true
+
+[node name="Pause" parent="MainVBox/ScrollContainer/VBoxContainer" unique_id=1073305068 instance=ExtResource("4_l5ddb")]
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../Shield")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../Map")
+focus_next = NodePath("../Map")
+focus_previous = NodePath("../Shield")
+bind = 9
+mouse_allowed = true
+secondary_active = false
+
+[node name="Map" parent="MainVBox/ScrollContainer/VBoxContainer" unique_id=1304076687 instance=ExtResource("4_l5ddb")]
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../Pause")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../SkipTalking")
+focus_next = NodePath("../SkipTalking")
+focus_previous = NodePath("../Pause")
+bind = 10
+mouse_allowed = true
+secondary_active = false
+
+[node name="SkipTalking" parent="MainVBox/ScrollContainer/VBoxContainer" unique_id=763671579 instance=ExtResource("4_l5ddb")]
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../Map")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../Weapon0")
+focus_next = NodePath("../Weapon0")
+focus_previous = NodePath("../Map")
+bind = 23
+mouse_allowed = true
+
+[node name="Weapon0" parent="MainVBox/ScrollContainer/VBoxContainer" unique_id=600776615 instance=ExtResource("4_l5ddb")]
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../SkipTalking")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../Weapon1")
+focus_next = NodePath("../Weapon1")
+focus_previous = NodePath("../SkipTalking")
+bind = 11
+mouse_allowed = true
+secondary_active = false
+
+[node name="Weapon1" parent="MainVBox/ScrollContainer/VBoxContainer" unique_id=54151450 instance=ExtResource("4_l5ddb")]
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../Weapon0")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../Weapon2")
+focus_next = NodePath("../Weapon2")
+focus_previous = NodePath("../Weapon0")
+bind = 12
+mouse_allowed = true
+secondary_active = false
+
+[node name="Weapon2" parent="MainVBox/ScrollContainer/VBoxContainer" unique_id=1276294677 instance=ExtResource("4_l5ddb")]
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../Weapon1")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../Weapon3")
+focus_next = NodePath("../Weapon3")
+focus_previous = NodePath("../Weapon1")
+bind = 13
+mouse_allowed = true
+secondary_active = false
+
+[node name="Weapon3" parent="MainVBox/ScrollContainer/VBoxContainer" unique_id=1473549927 instance=ExtResource("4_l5ddb")]
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../Weapon2")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../UIAccept")
+focus_next = NodePath("../UIAccept")
+focus_previous = NodePath("../Weapon2")
+bind = 14
+mouse_allowed = true
+secondary_active = false
+
+[node name="UIAccept" parent="MainVBox/ScrollContainer/VBoxContainer" unique_id=1114993891 instance=ExtResource("4_l5ddb")]
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../Weapon3")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../UIBack")
+focus_next = NodePath("../UIBack")
+focus_previous = NodePath("../Weapon3")
+bind = 21
+mouse_allowed = true
+
+[node name="UIBack" parent="MainVBox/ScrollContainer/VBoxContainer" unique_id=1113658991 instance=ExtResource("4_l5ddb")]
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../UIAccept")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../../../Back")
+focus_next = NodePath("../../../Back")
+focus_previous = NodePath("../UIAccept")
+bind = 22
+mouse_allowed = true
+
+[node name="Back" parent="MainVBox" unique_id=943801779 instance=ExtResource("5_tu4fb")]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../ScrollContainer/VBoxContainer/UIBack")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../ScrollContainer/VBoxContainer/Left")
+focus_next = NodePath("../ScrollContainer/VBoxContainer/Left")
+focus_previous = NodePath("../ScrollContainer/VBoxContainer/UIBack")
+button_text = "Back"
+hide_frame = true
+
+[node name="ContextPanel" parent="." unique_id=106744196 instance=ExtResource("6_nyy3l")]
+custom_minimum_size = Vector2(200, 0)
+offset_left = 100.0
+offset_top = 240.0
+offset_right = 300.0
+offset_bottom = 262.0
