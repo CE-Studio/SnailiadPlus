@@ -57,6 +57,7 @@ theme_override_styles/panel = ExtResource("1_lckvt")
 [node name="HBoxContainer" type="HBoxContainer" parent="Main/Scroller/Frame" unique_id=435328816]
 layout_mode = 2
 theme_override_constants/separation = 10
+alignment = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="Main/Scroller/Frame/HBoxContainer" unique_id=785854157]
 layout_mode = 2

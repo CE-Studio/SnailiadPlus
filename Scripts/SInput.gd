@@ -356,7 +356,6 @@ func _process(delta: float) -> void:
 			send_any_as_echo = true
 			if last_input_was_con:
 				send_con_as_echo = true
-		print(ui_echo_delay)
 	else:
 		ui_echo_delay = ECHO_DELAY_INITIAL
 

@@ -19,6 +19,7 @@ const HOVER_ARROW_CYCLE_SPEED = 8.0
 	set(value):
 		minimum_x = value
 		custom_minimum_size.x = minimum_x
+@export var determine_minimum_x:bool = true
 
 ## Index into the option array representing the current selection
 var selected_option:int
@@ -74,6 +75,8 @@ func _ready() -> void:
 			option.set_snaily_text(cycle_options[selected_option], true)
 			if emit_signal_on_load:
 				option_cycled.emit(selected_option)
+			if determine_minimum_x:
+				_find_and_set_widest()
 		option.modulate = COLOR_DISABLED if disabled else COLOR_ENABLED
 		tex_left.modulate = COLOR_DISABLED if disabled else COLOR_ENABLED
 		tex_right.modulate = COLOR_DISABLED if disabled else COLOR_ENABLED
@@ -195,3 +198,14 @@ func _on_right_mouse_entered() -> void:
 ## Alerts the button when the mouse leaves the right arrow
 func _on_right_mouse_exited() -> void:
 	arrow_hover_state[1] = false
+
+
+## Automatically finds the longest width this button will ever be shown at and
+## sets the minimum size of this button to match
+func _find_and_set_widest() -> void:
+	var widest:int = 0
+	for _option in cycle_options:
+		var this_width:int = option.get_width(_option)
+		if widest < this_width:
+			widest = this_width
+	frame.custom_minimum_size.x = widest + 20

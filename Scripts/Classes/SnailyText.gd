@@ -249,9 +249,9 @@ func set_visible_chars_ratio(ratio:float) -> void:
 
 
 ## Returns the maximum width of this text object, inferred from the longest line of text
-func get_width(_text:String = text) -> int:
+func get_width(_text:String = internal_text) -> int:
 	var longest_line = 0
-	var lines = internal_text.split("\n")
+	var lines = _text.split("\n")
 	for line in lines:
 		var line_length = font.get_string_size(line).x
 		if longest_line < line_length:
