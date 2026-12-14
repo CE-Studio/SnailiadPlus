@@ -94,14 +94,14 @@ func _process(delta: float) -> void:
 					set_selected()
 		if selected or (focused and auto_select_mode):
 			var cycled:bool = false
-			if _check_left() and (scroll_state != -1 or SInput.send_con_as_echo):
+			if _check_left() and (scroll_state != -1 or SInput.send_any_as_echo):
 				selected_option -= 1
 				if selected_option < 0:
 					selected_option = cycle_options.size() - 1 if loop else 0
 				cycled = true
 				scroll_state = -1
 				cycled_left.emit(selected_option)
-			if _check_right() and (scroll_state != 1 or SInput.send_con_as_echo):
+			if _check_right() and (scroll_state != 1 or SInput.send_any_as_echo):
 				selected_option += 1
 				if selected_option >= cycle_options.size():
 					selected_option = 0 if loop else cycle_options.size() - 1
@@ -130,16 +130,16 @@ func _process(delta: float) -> void:
 
 ## Returns [code]true[/code] if any valid left input has been handled
 func _check_left() -> bool:
-	var norm:bool = SInput.just_pressed("left", true)
-	var ui:bool = SInput.just_pressed("ui_left", true)
+	var norm:bool = SInput.just_pressed("left", true, true)
+	var ui:bool = SInput.just_pressed("ui_left", true, true)
 	var mouse:bool = SInput.input_just_pressed(SInput.Inputs.UI_CLICK) and arrow_hover_state[0]
 	return norm or ui or mouse
 
 
 ## Returns [code]true[/code] if any valid right input has been handled
 func _check_right() -> bool:
-	var norm:bool = SInput.just_pressed("right", true)
-	var ui:bool = SInput.just_pressed("ui_right", true)
+	var norm:bool = SInput.just_pressed("right", true, true)
+	var ui:bool = SInput.just_pressed("ui_right", true, true)
 	var mouse:bool = SInput.input_just_pressed(SInput.Inputs.UI_CLICK) and arrow_hover_state[1]
 	return norm or ui or mouse
 
