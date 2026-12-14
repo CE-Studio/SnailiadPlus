@@ -323,6 +323,7 @@ var last_input_was_con:bool = false
 var last_ten_keys:Array = []
 var ui_echo_delay:float = ECHO_DELAY_INITIAL
 var send_con_as_echo:bool = false
+var send_any_as_echo:bool = false
 var inputs_down:int = 0
 var last_key:Key = Key.KEY_UNKNOWN
 var last_con:JoyButton = JoyButton.JOY_BUTTON_INVALID
@@ -347,11 +348,15 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	var any_down:bool = Input.is_anything_pressed()
 	send_con_as_echo = false
-	if last_input_was_con and any_down:
+	send_any_as_echo = false
+	if any_down:
 		ui_echo_delay -= delta
 		if ui_echo_delay <= 0.0:
 			ui_echo_delay += ECHO_DELAY_REPEAT
-			send_con_as_echo = true
+			send_any_as_echo = true
+			if last_input_was_con:
+				send_con_as_echo = true
+		print(ui_echo_delay)
 	else:
 		ui_echo_delay = ECHO_DELAY_INITIAL
 
@@ -413,7 +418,7 @@ func pressed(action:String) -> bool:
 	return out
 
 
-func just_pressed(action:String, accept_con_echo:bool = false) -> bool:
+func just_pressed(action:String, accept_con_echo:bool = false, accept_any_echo:bool = false) -> bool:
 	if not accepting_input():
 		return false
 	if not InputMap.has_action(INPUT_PREFIXES[0] + action + INPUT_SUFFIXES[0]) or action == "uiClick":
@@ -429,7 +434,9 @@ func just_pressed(action:String, accept_con_echo:bool = false) -> bool:
 		if active_con_mode == 2:
 			out = out or Input.is_action_pressed(INPUT_PREFIXES[2] + action + suf)
 			out_just = out_just or Input.is_action_just_pressed(INPUT_PREFIXES[2] + action + suf)
-	if accept_con_echo:
+	if accept_any_echo:
+		return (out_just or out and send_any_as_echo)
+	elif accept_con_echo:
 		return (out_just or out and send_con_as_echo)
 	return out_just
 
