@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://cbsq4vfolm3rp"]
+
+[ext_resource type="Texture2D" uid="uid://c0bmdadcra56t" path="res://Assets/Images/UI/SubscreenDescriptionPanel.png" id="1_pdt06"]
+[ext_resource type="Script" uid="uid://dqt4uo3ejug3v" path="res://Scripts/Classes/SnailyText.gd" id="2_26txe"]
+[ext_resource type="Script" uid="uid://duqwuopxe415b" path="res://Scripts/UI/ButtonTooltip.gd" id="2_da0n0"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_45c1g"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 8.0
+texture = ExtResource("1_pdt06")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[node name="ButtonTooltip" type="PanelContainer" unique_id=1128904961 node_paths=PackedStringArray("text")]
+z_index = 1
+custom_maximum_size = Vector2(280, -1)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_45c1g")
+script = ExtResource("2_da0n0")
+text = NodePath("SnailyText")
+
+[node name="SnailyText" type="RichTextLabel" parent="." unique_id=952053519]
+clip_contents = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/line_separation = 1
+theme_override_font_sizes/normal_font_size = 8
+bbcode_enabled = true
+text = "This is a test tooltip!
+This will show up when a button has some extra clarifying info about it."
+fit_content = true
+scroll_active = false
+script = ExtResource("2_26txe")
+text_scale = 1
+shadow_scale = 1
+line_separation = 1
+metadata/_custom_type_script = "uid://dqt4uo3ejug3v"

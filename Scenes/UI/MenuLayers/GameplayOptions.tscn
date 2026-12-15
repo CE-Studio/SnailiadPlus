@@ -10,19 +10,19 @@
 [node name="GameplayOptions" type="Node2D" unique_id=477420121]
 script = ExtResource("1_uukgo")
 save_general_on_close = true
+hide_global_menu_assets = true
 
 [node name="MainVBox" type="VBoxContainer" parent="." unique_id=1715559462]
 custom_minimum_size = Vector2(400, 0)
-offset_top = 70.0
 offset_right = 400.0
-offset_bottom = 220.0
+offset_bottom = 240.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
 alignment = 1
 script = ExtResource("2_n8y14")
 
 [node name="ScrollContainer" type="ScrollContainer" parent="MainVBox" unique_id=570290117]
-custom_minimum_size = Vector2(0, 140)
+custom_minimum_size = Vector2(0, 180)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -60,6 +60,7 @@ focus_previous = NodePath("../DynamicCamera")
 header_text = "Shoot mode"
 cycle_option_text = "Normal|Toggle"
 auto_select_mode = true
+tooltip = "The behavior mode by which the game handles the player shooting their weapon.|Normal: the player shoots when the shoot button is pressed or held.|Toggle: pressing the shoot button toggles auto-fire on or off."
 
 [node name="Breakables" parent="MainVBox/ScrollContainer/VBoxContainer" unique_id=59849017 instance=ExtResource("4_n8y14")]
 layout_mode = 2
@@ -72,6 +73,7 @@ focus_previous = NodePath("../ShootMode")
 header_text = "Show breakables"
 cycle_option_text = "Off|Obvious,\\nany shot|All,\\nany shot|Obvious, permeating\\nshots only|All, permeating\\nshots only"
 auto_select_mode = true
+tooltip = "Changes how breakable tiles react to being hit with a weapon that can't break them.|Off: breakable tiles do not interact beyond an audible ping.|Obvious, any shot: breakable tiles will reveal themselves when hit with any weapon, as long as they also would have otherwise pinged on hit.|All, any shot: breakable tiles will reveal themselves when hit with any weapon.|Obvious, permeating shots only: breakable tiles will reveal themselves if hit with any weapon that can pass through walls, as long as they also would have otherwise pinged on hit.|All, permeating shots only: breakable tiles will reveal themselves when hit with any weapon that can pass through walls."
 
 [node name="BreakableHints" parent="MainVBox/ScrollContainer/VBoxContainer" unique_id=622407168 instance=ExtResource("5_c8ry5")]
 layout_mode = 2
@@ -82,6 +84,7 @@ focus_neighbor_bottom = NodePath("../SecretMap")
 focus_next = NodePath("../SecretMap")
 focus_previous = NodePath("../Breakables")
 button_text = "Hint important\\nbreakables"
+tooltip = "If toggled on, certain breakable tiles that block earlygame progression will be made a little more obvious."
 
 [node name="SecretMap" parent="MainVBox/ScrollContainer/VBoxContainer" unique_id=742925757 instance=ExtResource("5_c8ry5")]
 layout_mode = 2
@@ -92,6 +95,7 @@ focus_neighbor_bottom = NodePath("../TargetFPS")
 focus_next = NodePath("../TargetFPS")
 focus_previous = NodePath("../BreakableHints")
 button_text = "Show secret map tiles"
+tooltip = "If toggled on, room cells on the minimap that correspond to very hidden rooms will be shown on the minimap. Otherwise, they will remain blank."
 
 [node name="TargetFPS" parent="MainVBox/ScrollContainer/VBoxContainer" unique_id=1102593608 instance=ExtResource("4_n8y14")]
 layout_mode = 2
@@ -118,6 +122,7 @@ header_text = "Screen shake"
 cycle_option_text = "Off|Minimal|On|Minimal (no HUD shake)|On (no HUD shake)"
 auto_select_mode = true
 focus_option = 2
+tooltip = "This setting controls how much screen shake is applied.|Off: the screen will never shake.|Minimal: the screen can shake, but only a little bit.|On: the screen can shake at full strength.|Minimal (no HUD shake): the screen can shake, but only a little bit. The HUD will not shake, and instead remain static.|On (no HUD shake): the screen can shake at full strength. The HUD will not shake."
 
 [node name="DamageNumbers" parent="MainVBox/ScrollContainer/VBoxContainer" unique_id=519782157 instance=ExtResource("5_c8ry5")]
 layout_mode = 2
@@ -128,6 +133,7 @@ focus_neighbor_bottom = NodePath("../StickAimMode")
 focus_next = NodePath("../StickAimMode")
 focus_previous = NodePath("../ScreenShake")
 button_text = "Show damage numbers"
+tooltip = "If toggled on, enemies will produce number popups indicative of how much damage they just received from the player."
 
 [node name="StickAimMode" parent="MainVBox/ScrollContainer/VBoxContainer" unique_id=1481481801 instance=ExtResource("4_n8y14")]
 layout_mode = 2
@@ -152,6 +158,7 @@ focus_previous = NodePath("../StickAimMode")
 header_text = "Swap gravity direction on..."
 cycle_option_text = "Hold direction, tap jump|Hold jump, tap direction|Double-tap direction|Gravity button only"
 auto_select_mode = true
+tooltip = "This setting controls what input is required in order to swap gravity through the use of Gravity Snail.|Hold direction, tap jump: gravity is flipped when the player holds a direction and presses the jump button.|Hold jump, tap direction: gravity is flipped when the player holds the jump button and taps a direction.|Double-tap direction: gravity is flipped when the player double-taps in a direction.|Gravity button only: gravity is flipped solely via the dedicated gravity jump button."
 
 [node name="GravKeep" parent="MainVBox/ScrollContainer/VBoxContainer" unique_id=387071955 instance=ExtResource("4_n8y14")]
 layout_mode = 2
@@ -164,6 +171,7 @@ focus_previous = NodePath("../GravSwap")
 header_text = "Keep gravity direction until..."
 cycle_option_text = "You stick to a wall|You gravity jump"
 auto_select_mode = true
+tooltip = "This setting controls the circumstances under which the direction gravity is applied under can change.|You stick to a wall: your fall direction changes whenever you turn to stand on a new surface, regardless of if you were just airborne or if you rounded a corner from a different surface.|You gravity jump: the direction you fall only changes when you gravity jump, allowing you to round corners to new surfaces without changing your fall direction."
 
 [node name="Back" parent="MainVBox" unique_id=1436889795 instance=ExtResource("5_1l54c")]
 self_modulate = Color(1, 1, 1, 0)

@@ -10,19 +10,19 @@
 [node name="DisplayOptions" type="Node2D" unique_id=1939240107]
 script = ExtResource("1_6as5y")
 save_general_on_close = true
+hide_global_menu_assets = true
 
 [node name="MainVBox" type="VBoxContainer" parent="." unique_id=1210606179]
 custom_minimum_size = Vector2(400, 0)
-offset_top = 70.0
 offset_right = 400.0
-offset_bottom = 220.0
+offset_bottom = 240.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
 alignment = 1
 script = ExtResource("2_0fbpc")
 
 [node name="ScrollContainer" type="ScrollContainer" parent="MainVBox" unique_id=346040413]
-custom_minimum_size = Vector2(0, 140)
+custom_minimum_size = Vector2(0, 180)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -139,6 +139,7 @@ header_text = "Particles"
 cycle_option_text = "None|Environments only|Entities only (Flash)|Entities only (all)|Flash|All"
 auto_select_mode = true
 focus_option = 5
+tooltip = "What types of particles are able to spawn.|None: no particles will ever spawn.|Environments only: only environmental particles such as snow and stars will appear.|Entities only (Flash): particles tied to entities, such as explosions, will appear, but only if they also appeared in the Flash original.|Entities only (all): only particles tied to entities, like explosions, will appear.|Flash: only particles that also appeared in the Flash original will appear.|All: all particle types can spawn."
 
 [node name="Darkness" parent="MainVBox/ScrollContainer/VBoxContainer" unique_id=472548602 instance=ExtResource("2_msw3w")]
 layout_mode = 2
@@ -152,6 +153,7 @@ header_text = "Darkness level"
 cycle_option_text = "None|Minor|Half|Full"
 auto_select_mode = true
 focus_option = 3
+tooltip = "Some rooms will have some level of darkness to them. This setting controls how strong the effect is.|None: the darkness effect is completely ignored.|Minor: the darkness effect is extremely subtle.|Half: the darkness effect will be shown at half its possible strength.|Full: the darkness effect will be shown at full strength."
 
 [node name="PaletteShader" parent="MainVBox/ScrollContainer/VBoxContainer" unique_id=272695761 instance=ExtResource("4_jxl7l")]
 layout_mode = 2
@@ -173,6 +175,7 @@ focus_neighbor_bottom = NodePath("../OpaqueAfterimages")
 focus_next = NodePath("../OpaqueAfterimages")
 focus_previous = NodePath("../PaletteShader")
 button_text = "Distortion shaders"
+tooltip = "Toggles any and all distortion shaders seen in the world, such as the wavy effect seen in underwater sections."
 
 [node name="OpaqueAfterimages" parent="MainVBox/ScrollContainer/VBoxContainer" unique_id=2037928501 instance=ExtResource("4_jxl7l")]
 layout_mode = 2
@@ -183,6 +186,7 @@ focus_neighbor_bottom = NodePath("../../../Back")
 focus_next = NodePath("../../../Back")
 focus_previous = NodePath("../DistortShader")
 button_text = "Increased\\nafterimage opacity"
+tooltip = "Some entities will produce fading afterimages behind them. This setting increases the opacity of any afterimages created by things like enemies and bullets."
 
 [node name="Back" parent="MainVBox" unique_id=1710854172 instance=ExtResource("6_45c1g")]
 self_modulate = Color(1, 1, 1, 0)

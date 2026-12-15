@@ -30,7 +30,6 @@ focus_previous = NodePath("../Back")
 header_text = "Primary Input"
 cycle_option_text = "Keyboard|Controller|Keyboard + Mouse"
 auto_select_mode = true
-determine_minimum_x = true
 grab_focus_on_load = true
 
 [node name="Remap" parent="MainVBox" unique_id=502255249 instance=ExtResource("2_mn8gm")]

@@ -15,6 +15,7 @@ const HOVER_ARROW_CYCLE_SPEED = 8.0
 @export var cycle_options:Array[String] = []
 @export var focus_option:int = 0
 @export var loop:bool = true
+@export var reverse_options:bool = false
 @export var emit_signal_on_load:bool = false
 @export var minimum_x:int:
 	set(value):
@@ -93,6 +94,12 @@ func _ready() -> void:
 		tex_right.modulate = COLOR_DISABLED if disabled else COLOR_ENABLED
 
 
+func try_add_tooltip():
+	super()
+	if tooltip_node:
+		tooltip_node.set_tooltip_to_cycled_option(selected_option)
+
+
 func _process(delta: float) -> void:
 	if not Engine.is_editor_hint():
 		if (((focused and not disabled and life_frames >= REQ_LIFE_FRAMES) or selected)):
@@ -108,14 +115,14 @@ func _process(delta: float) -> void:
 					set_selected()
 		if (selected or (focused and auto_select_mode)) and not disabled:
 			var cycled:bool = false
-			if _check_left() and (scroll_state != -1 or SInput.send_any_as_echo):
+			if _check_left(reverse_options) and (scroll_state != -1 or SInput.send_any_as_echo):
 				selected_option -= 1
 				if selected_option < 0:
 					selected_option = cycle_options.size() - 1 if loop else 0
 				cycled = true
 				scroll_state = -1
 				cycled_left.emit(selected_option)
-			if _check_right() and (scroll_state != 1 or SInput.send_any_as_echo):
+			if _check_right(reverse_options) and (scroll_state != 1 or SInput.send_any_as_echo):
 				selected_option += 1
 				if selected_option >= cycle_options.size():
 					selected_option = 0 if loop else cycle_options.size() - 1
@@ -126,6 +133,8 @@ func _process(delta: float) -> void:
 				sfx_focus.play()
 				option.call_deferred("set_snaily_text", cycle_options[selected_option], true)
 				option_cycled.emit(selected_option)
+				if tooltip_node:
+					tooltip_node.set_tooltip_to_cycled_option(selected_option)
 			if ((scroll_state == -1 and not Input.is_action_pressed("ui_left") and not SInput.input_pressed(SInput.Inputs.LEFT))
 			or (scroll_state == 1 and not Input.is_action_pressed("ui_right") and not SInput.input_pressed(SInput.Inputs.RIGHT))):
 				scroll_state = 0
@@ -143,7 +152,8 @@ func _process(delta: float) -> void:
 
 
 ## Returns [code]true[/code] if any valid left input has been handled
-func _check_left() -> bool:
+func _check_left(overwrite:bool = false) -> bool:
+	if overwrite: return _check_right()
 	var norm:bool = SInput.just_pressed("left", true, true)
 	var ui:bool = SInput.just_pressed("ui_left", true, true)
 	var mouse:bool = SInput.input_just_pressed(SInput.Inputs.UI_CLICK) and arrow_hover_state[0]
@@ -151,7 +161,8 @@ func _check_left() -> bool:
 
 
 ## Returns [code]true[/code] if any valid right input has been handled
-func _check_right() -> bool:
+func _check_right(overwrite:bool = false) -> bool:
+	if overwrite: return _check_left()
 	var norm:bool = SInput.just_pressed("right", true, true)
 	var ui:bool = SInput.just_pressed("ui_right", true, true)
 	var mouse:bool = SInput.input_just_pressed(SInput.Inputs.UI_CLICK) and arrow_hover_state[1]
@@ -171,6 +182,8 @@ func remote_set_option(value:int) -> void:
 		value += cycle_options.size()
 	selected_option = value % cycle_options.size()
 	option.set_snaily_text(cycle_options[selected_option], true)
+	if tooltip_node:
+		tooltip_node.set_tooltip_to_cycled_option(selected_option)
 
 
 ## Can be called externally to overwrite this button's existing list of options with a new one
@@ -178,6 +191,8 @@ func remote_import_new_options(new_array:Array[String]) -> void:
 	cycle_options = new_array.duplicate()
 	selected_option %= cycle_options.size()
 	option.set_snaily_text(cycle_options[selected_option], true)
+	if tooltip_node:
+		tooltip_node.set_tooltip_to_cycled_option(selected_option)
 
 
 ## Sets this button to be in a selected state, where options can be scrolled through and

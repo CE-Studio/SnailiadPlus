@@ -8,6 +8,7 @@ extends PanelContainer
 const COLOR_ENABLED = Color8(252, 252, 252)
 const COLOR_DISABLED = Color8(200, 192, 192)
 const REQ_LIFE_FRAMES = 2
+var TOOLTIP_SCENE:PackedScene = load("uid://cbsq4vfolm3rp")
 
 @export var grab_focus_on_load:bool = false
 @export var disabled = false
@@ -16,6 +17,7 @@ const REQ_LIFE_FRAMES = 2
 		hide_frame = value
 		if frame:
 			frame.self_modulate = Color(1.0, 1.0, 1.0, 0.0 if hide_frame else 1.0)
+@export var tooltip:String = ""
 
 ## Set to [code]true[/code] if this button currently has control focus
 var focused:bool = false
@@ -37,6 +39,8 @@ var parent_layer:MenuLayer
 var frame:PanelContainer = self
 ## How many frames this button has been instanced for
 var life_frames:int = 0
+## Reference to whatever active [ButtonTooltip] is attached to this button
+var tooltip_node:ButtonTooltip
 
 ## The sound played when this button gains focus
 @onready var sfx_focus:AudioStreamPlayer
@@ -54,6 +58,16 @@ func _ready() -> void:
 		if can_focus and grab_focus_on_load and not disabled:
 			grab_focus()
 		hide_frame = hide_frame
+		try_add_tooltip.call_deferred()
+
+
+func try_add_tooltip():
+	if tooltip.strip_edges() != "":
+		tooltip_node = TOOLTIP_SCENE.instantiate()
+		if parent_layer: parent_layer.add_child(tooltip_node)
+		else: add_child(tooltip_node)
+		tooltip_node.setup(self)
+		tooltip_node.set_tooltip_to(tooltip)
 
 
 func _process(_delta: float) -> void:
@@ -72,6 +86,7 @@ func free_safely() -> void:
 func free_roughly() -> void:
 	var index = parent_layer.buttons.find(self)
 	parent_layer.buttons.remove_at(index)
+	if tooltip_node: tooltip_node.queue_free()
 	queue_free()
 
 

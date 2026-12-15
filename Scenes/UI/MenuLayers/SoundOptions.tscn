@@ -9,12 +9,12 @@
 [node name="SoundOptions" type="Node2D" unique_id=1226639279]
 script = ExtResource("1_4efbj")
 save_general_on_close = true
+hide_global_menu_assets = true
 
 [node name="MainVBox" type="VBoxContainer" parent="." unique_id=1472635082 node_paths=PackedStringArray("master", "sound", "music", "dialogue")]
 custom_minimum_size = Vector2(400, 0)
-offset_top = 70.0
 offset_right = 400.0
-offset_bottom = 220.0
+offset_bottom = 240.0
 alignment = 1
 script = ExtResource("2_0h43h")
 master = NodePath("ScrollContainer/VBoxContainer/Master")
@@ -23,7 +23,7 @@ music = NodePath("ScrollContainer/VBoxContainer/Music")
 dialogue = NodePath("ScrollContainer/VBoxContainer/Dialogue")
 
 [node name="ScrollContainer" type="ScrollContainer" parent="MainVBox" unique_id=260074313]
-custom_minimum_size = Vector2(0, 140)
+custom_minimum_size = Vector2(0, 180)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
