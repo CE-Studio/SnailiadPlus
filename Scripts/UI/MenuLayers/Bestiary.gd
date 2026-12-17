@@ -85,6 +85,8 @@ var selector_origin_x:float = 0.0
 var selection:int = 0
 ## Array holding all enemy objects that were spawned when selecting a given item
 var display_enemies:Array[Enemy] = []
+## Flag indicating the mouse is within a specified area that click inputs are received within
+var mouse_in_area:bool = false
 
 
 ## Container holding all selectable text
@@ -101,6 +103,8 @@ var display_enemies:Array[Enemy] = []
 @export var enemy_spawn:Node2D
 ## Label representing the option to return to the museum menu
 @export var return_text:SnailyText
+## Panel representing the area the mouse should be in when checking for click events
+@export var mouse_area:Panel
 #endregion
 
 
@@ -301,10 +305,19 @@ func spawn_entity(entity:String) -> Enemy:
 
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("uiAccept") or event.is_action_pressed("uiClick"):
+	var mouse_clicked:bool = event.is_action_pressed("uiClick") and mouse_in_area
+	if event is InputEventMouseMotion:
+		var pos:Vector2 = Vector2(200, 120) + mouse_area.position
+		mouse_in_area = (
+			SInput.last_mouse_pos.x >= pos.x and
+			SInput.last_mouse_pos.y >= pos.y and
+			SInput.last_mouse_pos.x <= pos.x + mouse_area.size.x and
+			SInput.last_mouse_pos.y <= pos.y + mouse_area.size.y
+		)
+	if SInput.check_input(SInput.Inputs.UI_ACCEPT, true) or mouse_clicked:
 		if selection == -1:
 			parent_layer.menu.clear_top_layer(0)
-		elif event.is_action_pressed("uiClick"):
+		elif mouse_clicked:
 			var closest_item:SnailyText = null
 			var mouse_pos:Vector2 = get_viewport().get_mouse_position()
 			var last_check_pos:Vector2 = Vector2.ZERO
@@ -426,3 +439,15 @@ func _get_desc(key:String) -> StringName:
 		"gigasnailRush": return tr(&"Habitat: ???\nMind: under control\nBody: tough as ever\n\nWhile not a thing he needs to pull out often, Sun Snail's Giga form still needs training too!  Given the energy it takes to maintain, he usually only lets it loose in extreme life-or-death situations, or when offered excess amounts of Iris' holy light.")
 		"none": return tr(&"\n\nThis entry has not been discovered yet")
 	return tr(&"This slot is missing an entry.  Either something was misspelled or it simply does not exist.")
+
+
+func _on_mouse_entered_area() -> void:
+	pass
+	#mouse_in_area = true
+	#print("mouse in")
+
+
+func _on_mouse_exited_area() -> void:
+	pass
+	#mouse_in_area = false
+	#print("mouse out")

@@ -21,7 +21,7 @@ script = ExtResource("1_blq8n")
 hide_global_menu_assets = true
 selector_opacity = 0.0
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=408094647 node_paths=PackedStringArray("scroll_list", "sfx_beep", "selector", "name_text", "desc_text", "enemy_spawn", "return_text")]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=408094647 node_paths=PackedStringArray("scroll_list", "sfx_beep", "selector", "name_text", "desc_text", "enemy_spawn", "return_text", "mouse_area")]
 position = Vector2(200, 120)
 texture = ExtResource("2_jdu1y")
 script = ExtResource("3_8bw4w")
@@ -32,6 +32,7 @@ name_text = NodePath("Name")
 desc_text = NodePath("Description")
 enemy_spawn = NodePath("EntityOrigin")
 return_text = NodePath("ScrollPanel/EntityList/-1")
+mouse_area = NodePath("MouseArea")
 
 [node name="Selector" type="Sprite2D" parent="Sprite2D" unique_id=947541506]
 position = Vector2(-168, -96)
@@ -91,6 +92,24 @@ max_width = 112
 text_scale = 1
 quick_load_text = "Back to museum"
 
+[node name="MouseArea" type="Panel" parent="Sprite2D" unique_id=2003680215]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -354.0
+offset_top = -224.0
+offset_right = -230.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
 [node name="Beep" type="AudioStreamPlayer" parent="Sprite2D" unique_id=627416363]
 stream = ExtResource("6_wfk3g")
 bus = &"Sfx"
+
+[connection signal="mouse_entered" from="Sprite2D/MouseArea" to="Sprite2D" method="_on_mouse_entered_area"]
+[connection signal="mouse_exited" from="Sprite2D/MouseArea" to="Sprite2D" method="_on_mouse_exited_area"]

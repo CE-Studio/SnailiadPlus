@@ -172,18 +172,20 @@ func _process(delta: float) -> void:
 		spawn_buffer_frames -= 1
 
 	if not is_main_awaiting_input:
-		var rate_delta := HIDE_FADE_RATE * delta
-		var asset_a = title.modulate.a
-		var selector_a = selectors[0].modulate.a
-		var selector_target_a = active_layer.selector_opacity if active_layer else 1.0
+		var rate_delta:float = HIDE_FADE_RATE * delta
+		var asset_a:float = title.modulate.a
+		var selector_a:float = selectors[0].modulate.a
+		var selector_target_a:float = active_layer.selector_opacity if active_layer else 1.0
 		if active_layer and active_layer.hide_global_menu_assets:
-			title.modulate.a = lerp(asset_a, 0.0, rate_delta)
-			version_text.modulate.a = lerp(asset_a, 0.0, rate_delta)
+			title.modulate.a = lerpf(asset_a, 0.0, rate_delta)
+			#title.position.y = lerpf(title.position.y, -40.0, rate_delta)
+			version_text.modulate.a = lerpf(asset_a, 0.0, rate_delta)
 		else:
-			title.modulate.a = lerp(asset_a, 1.0, rate_delta)
-			version_text.modulate.a = lerp(asset_a, 1.0, rate_delta)
-		selectors[0].modulate.a = lerp(selector_a, selector_target_a, rate_delta)
-		selectors[1].modulate.a = lerp(selector_a, selector_target_a, rate_delta)
+			title.modulate.a = lerpf(asset_a, 1.0, rate_delta)
+			#title.position.y = lerpf(title.position.y, TITLE_REST_Y, rate_delta)
+			version_text.modulate.a = lerpf(asset_a, 1.0, rate_delta)
+		selectors[0].modulate.a = lerpf(selector_a, selector_target_a, rate_delta)
+		selectors[1].modulate.a = lerpf(selector_a, selector_target_a, rate_delta)
 
 	if read_inputs and not read_esc:
 		read_esc = true
